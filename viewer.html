@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modell-Viewer</title>
+<style>html,body{margin:0;height:100%;background:#0b0a10;color:#ddd;font-family:system-ui;overflow:hidden}canvas{display:block}#ui{position:fixed;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}button{background:#222;color:#ddd;border:1px solid #555;padding:6px 10px;border-radius:4px}</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head><body><div id="ui"></div>
+<script type="module">
+import * as THREE from 'three';
+import { buildHero, buildEnemy, animateRig } from './js/toon.js';
+import { PARTY_DEFS } from './js/data.js';
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(innerWidth, innerHeight);
+r.shadowMap.enabled = true; r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(r.domElement);
+const S = new THREE.Scene(); S.background = new THREE.Color(0x15131c);
+const cam = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.05, 50);
+S.add(new THREE.HemisphereLight(0x9090c0, 0x302020, 0.9));
+const key = new THREE.DirectionalLight(0xfff0e0, 2.6); key.position.set(2, 4, 3); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.normalBias = 0.03; key.shadow.bias = -0.0005; S.add(key);
+const rim = new THREE.DirectionalLight(0x8090ff, 1.6); rim.position.set(-3, 2, -3); S.add(rim);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(3, 48), new THREE.MeshStandardMaterial({ color: 0x2a2630 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; S.add(floor);
+const params = new URLSearchParams(location.search);
+let obj, t = 0, walk = params.has('walk'), rot = parseFloat(params.get('rot') || '0.35'), close = params.has('close');
+function show(kind, id) { if (obj) S.remove(obj); obj = kind === 'hero' ? buildHero(id, PARTY_DEFS[id]) : buildEnemy(id); S.add(obj); obj.rotation.y = rot; window.current = id; }
+const ui = document.getElementById('ui');
+for (const id of ['rin', 'kaito', 'yuki']) { const b = document.createElement('button'); b.textContent = id; b.onclick = () => show('hero', id); ui.appendChild(b); }
+for (const id of ['ghul', 'puppe', 'hund', 'schwester', 'boss']) { const b = document.createElement('button'); b.textContent = id; b.onclick = () => show('enemy', id); ui.appendChild(b); }
+const w = document.createElement('button'); w.textContent = 'gehen'; w.onclick = () => walk = !walk; ui.appendChild(w);
+const first = params.get('m') || 'rin'; show(PARTY_DEFS[first] ? 'hero' : 'enemy', first);
+(function loop() { requestAnimationFrame(loop); t += 1 / 60; animateRig(obj, t, walk, 0.8);
+  const big = window.current === 'boss'; const h = big ? 1.8 : close ? 1.55 : 0.95, d = big ? 7 : close ? 1.1 : 3.6;
+  cam.position.set(0, h + (close ? 0.05 : 0.2), d); cam.lookAt(0, h, 0); r.render(S, cam); })();
+</script></body></html>

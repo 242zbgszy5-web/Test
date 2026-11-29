@@ -8,7 +8,7 @@ Drei Freunde suchen in einem verlassenen Bergsanatorium nach Yuki, die dort ihre
 ## Features
 
 - **Erkundung im Survival-Horror-Stil**: 3D-Räume mit festen, filmischen Kamerawinkeln, Taschenlampe mit Echtzeitschatten, flackerndes Licht, Nebel, Filmkorn
-- **Anime-Look**: Cel-Shading (Toon-Shader) mit Outlines, Anime-Gesichter und Dialog-Porträts
+- **Detaillierte 3D-Figuren** mit realistischen Proportionen (~7,5 Kopflängen): glatte Körper aus Profilkurven, Knie- und Ellbogengelenke, Hände mit Fingern, Haare aus einzelnen Strähnen, weiche Materialien (Haut-Schimmer, Stoff, glänzendes Haar) und Anime-Gesichter
 - **Rundenbasierte Kämpfe** mit Zugreihenfolge nach Tempo: schnelle Aktionen bringen dich früher wieder dran, die nächsten 8 Züge sind immer sichtbar
 - **Furcht-System**: Schrecken, Schreie und gefallene Freunde erhöhen die Furcht – bei 100 droht Panik (Züge fallen aus). Seelenlaternen, Yukis *Reinigung* und Beruhigungsmittel helfen.
 - **Knappe Ressourcen**: Kaitos Pistole ist stark, Munition aber selten
@@ -49,11 +49,13 @@ js/main.js            Spielablauf, Story-Szenen, Menüs, Titel
 js/world.js           3D-Räume, feste Kameras, Kollision, Gegner-KI
 js/rooms.js           Raumdaten (Requisiten, Türen, Items, Gegner, Kameras)
 js/battle.js          Kampfsystem, Zugreihenfolge, Effekte
-js/toon.js            Cel-Shading, Outlines, Figuren- und Gegnermodelle, Texturen
+js/models.js          Figuren- und Gegnermodelle (Körper, Haare, Kleidung, Gesichter)
+js/toon.js            Texturen, Animation der Figuren
 js/data.js            Figuren, Techniken, Gegner, Gegenstände, Dokumente
 js/ui.js              Dialoge, Menüs (Touch + Tastatur), Porträts
 js/audio.js           Prozeduraler Sound
 js/save.js            Speicherplätze, Export/Import
 js/input.js           Tastatur und virtueller Joystick
 sw.js                 Service Worker (Offline)
+viewer.html           Modell-Viewer: alle Figuren und Gegner aus der Nähe ansehen (/viewer.html)
 ```

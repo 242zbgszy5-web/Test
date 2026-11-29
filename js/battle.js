@@ -40,7 +40,7 @@ export class Battle {
     const S = this.scene; while (S.children.length) S.remove(S.children[0]);
     S.background = new THREE.Color(0x050407); S.fog = new THREE.FogExp2(0x050407, 0.08);
     S.add(new THREE.HemisphereLight(0x8080b0, 0x201010, 0.5));
-    const key = new THREE.SpotLight(0xffe8d0, 60, 25, 0.7, 0.5, 1.5); key.position.set(2, 8, 4); key.target.position.set(0, 0, 0); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); S.add(key, key.target);
+    const key = new THREE.SpotLight(0xffe8d0, 60, 25, 0.7, 0.5, 1.5); key.position.set(2, 8, 4); key.target.position.set(0, 0, 0); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.03; S.add(key, key.target);
     const rim = new THREE.PointLight(0xff2030, 18, 12, 1.5); rim.position.set(-5, 2.5, -3); S.add(rim); this.rim = rim;
     const fill = new THREE.PointLight(0x6080ff, 6, 12, 1.5); fill.position.set(5, 2, 4); S.add(fill);
     const tex = (TEX[floorKind] || TEX.tiles)().clone(); tex.needsUpdate = true; tex.repeat.set(8, 8);
@@ -221,7 +221,7 @@ export class Battle {
     $('battle-ui').classList.remove('hidden'); this.active = null; this.renderStatus();
     startBattleMusic(boss); this.intro = 0;
     // Kamerafahrt
-    await this.tween(1.2, t => { this.camAngle = 1.0 - t * 0.85; this.camDist = 10.5 - t * 3.9; });
+    await this.tween(1.2, t => { this.camAngle = 1.0 - t * 0.85; this.camDist = 10 - t * 4.3; });
     await this.banner(boss ? this.enemies[0].name : (enemyIds.length > 1 ? 'Gegner tauchen auf!' : this.enemies[0].name + ' greift an!'), boss ? 'boss' : '');
     this.hideBanner();
     let result = null;
@@ -447,7 +447,7 @@ export class Battle {
     if (this.units) for (const u of this.units) if (u.alive) animateRig(u.obj, this.t + u.home.z, !!u.moving);
     if (this.ash) { this.ash.rotation.y += dt * 0.02; this.ash.position.y = Math.sin(this.t * 0.3) * 0.2; }
     // Kamera: langsames Schwenken (cinematisch)
-    const a = (this.camAngle ?? 0.15) + Math.sin(this.t * 0.15) * 0.12, d = (this.camDist ?? 6.6) * (this.camera.aspect < 1 ? 1.15 : 1);
+    const a = (this.camAngle ?? 0.15) + Math.sin(this.t * 0.15) * 0.12, d = (this.camDist ?? 5.7) * (this.camera.aspect < 1 ? 1.15 : 1);
     const focus = this.active ? this.active.obj.position : new THREE.Vector3(0, 0, 0);
     this.camFocus = (this.camFocus || new THREE.Vector3()).lerp(new THREE.Vector3(focus.x * 0.25, 1.0, focus.z * 0.2), 0.04);
     this.camera.position.set(Math.sin(a) * d + 0.3, 2.6 + Math.sin(this.t * 0.2) * 0.15, Math.cos(a) * d);
