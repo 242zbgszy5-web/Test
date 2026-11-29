@@ -155,3 +155,9 @@ body:has(#battle-ui:not(.hidden)) #touch, body:has(#title:not(.hidden)) #touch, 
   .menu { max-height: 90vh; } .menu-item { padding: 7px 10px 7px 24px; font-size: 15px; }
   #dialogue .box { min-height: 80px; }
 }
+
+#loading { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #000; transition: opacity .6s; font-size: 14px; letter-spacing: .12em; color: #aaa; }
+#loading.done { opacity: 0; pointer-events: none; }
+#loading .jp { font-size: 44px; color: #eee; letter-spacing: .2em; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; text-shadow: 0 0 20px rgba(200,180,255,.5); }
+#loading i { display: block; width: min(60vw, 280px); height: 3px; background: #222; border-radius: 2px; overflow: hidden; }
+#loading b { display: block; height: 100%; width: 0; background: #e0566b; transition: width .3s; }

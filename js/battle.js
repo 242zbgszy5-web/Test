@@ -40,7 +40,7 @@ export class Battle {
     const S = this.scene; while (S.children.length) S.remove(S.children[0]);
     S.background = new THREE.Color(0x050407); S.fog = new THREE.FogExp2(0x050407, 0.08);
     S.add(new THREE.HemisphereLight(0x8080b0, 0x201010, 0.5));
-    const key = new THREE.SpotLight(0xffe8d0, 60, 25, 0.7, 0.5, 1.5); key.position.set(2, 8, 4); key.target.position.set(0, 0, 0); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.03; S.add(key, key.target);
+    const key = new THREE.SpotLight(0xffe8d0, 60, 25, 0.7, 0.5, 1.5); key.position.set(2, 8, 4); key.target.position.set(0, 0, 0); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.008; S.add(key, key.target);
     const rim = new THREE.PointLight(0xff2030, 18, 12, 1.5); rim.position.set(-5, 2.5, -3); S.add(rim); this.rim = rim;
     const fill = new THREE.PointLight(0x6080ff, 6, 12, 1.5); fill.position.set(5, 2, 4); S.add(fill);
     const tex = (TEX[floorKind] || TEX.tiles)().clone(); tex.needsUpdate = true; tex.repeat.set(8, 8);
@@ -66,7 +66,7 @@ export class Battle {
     st.party.forEach((m, i) => {
       const s = statsFor(m.id, m.lv);
       const obj = buildHero(m.id, PARTY_DEFS[m.id]);
-      const home = new THREE.Vector3(2.0 + i * 0.75, 0, -1.7 + i * 1.45);
+      const home = new THREE.Vector3(...[[1.75, 0, -0.55], [2.65, 0, 0.45], [3.45, 0, -0.35]][i]);
       obj.position.copy(home); obj.rotation.y = -Math.PI / 2 + 0.45; this.scene.add(obj);
       obj.userData.armPose = -0.3;
       this.units.push({ side: 'party', id: m.id, name: PARTY_DEFS[m.id].name, ref: m, lv: m.lv, ...s, maxhp: s.hp, maxmp: s.mp, hp: m.hp, mp: m.mp, fear: m.fear || 0, status: {}, obj, home, alive: m.hp > 0 });
@@ -75,7 +75,7 @@ export class Battle {
     enemyIds.forEach((eid, i) => {
       const d = ENEMIES[eid]; count[eid] = (count[eid] || 0) + 1;
       const obj = buildEnemy(d.model);
-      const n = enemyIds.length; const home = d.boss ? new THREE.Vector3(-2.6, 0, -0.3) : new THREE.Vector3(-2.2 - (i % 2) * 0.9, 0, (i - (n - 1) / 2) * 1.7);
+      const n = enemyIds.length; const home = d.boss ? new THREE.Vector3(-2.6, 0, -0.3) : new THREE.Vector3(-1.9 - i * 0.85 + (n - 1) * 0.4, 0, ((i % 2) ? 0.55 : -0.45) + (n > 2 && i === 2 ? 0.3 : 0));
       obj.position.copy(home); obj.rotation.y = Math.PI / 2 - 0.45; this.scene.add(obj);
       const suffix = enemyIds.filter(x => x === eid).length > 1 ? ' ' + 'ABCD'[count[eid] - 1] : '';
       this.units.push({ side: 'enemy', id: eid, d, name: d.name + suffix, lv: 1, hp: d.hp, maxhp: d.hp, mp: 0, maxmp: 0, atk: d.atk, def: d.def, mag: d.mag, spd: d.spd, weak: d.weak, resist: d.resist, fear: 0, status: {}, obj, home, alive: true });

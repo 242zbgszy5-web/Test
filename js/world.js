@@ -33,7 +33,7 @@ export class World {
     this.player = buildHero('rin', game.defs.rin); this.scene.add(this.player);
     // Taschenlampe
     this.flash = new THREE.SpotLight(0xfff1d6, 30, 14, 0.5, 0.55, 1.6);
-    this.flash.castShadow = true; this.flash.shadow.mapSize.set(512, 512); this.flash.shadow.bias = -0.002; this.flash.shadow.normalBias = 0.03;
+    this.flash.castShadow = true; this.flash.shadow.mapSize.set(512, 512); this.flash.shadow.bias = -0.002; this.flash.shadow.normalBias = 0.008;
     this.flash.position.set(0.25, 1.35, 0.2); this.player.add(this.flash);
     this.flashTarget = new THREE.Object3D(); this.flashTarget.position.set(0, 0.2, 5); this.player.add(this.flashTarget); this.flash.target = this.flashTarget;
     this.player.userData.armPose = -0.9;
@@ -85,7 +85,7 @@ export class World {
       if (L.type === 'moon') {
         const d = new THREE.DirectionalLight(0x7a90c8, 1.3); d.position.set(...L.from); d.target.position.set(0, 0, 0);
         d.castShadow = true; d.shadow.mapSize.set(1024, 1024); const s = Math.max(W, D) / 1.6;
-        Object.assign(d.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 0.5, far: 30 }); d.shadow.bias = -0.001; d.shadow.normalBias = 0.03;
+        Object.assign(d.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 0.5, far: 30 }); d.shadow.bias = -0.001; d.shadow.normalBias = 0.008;
         G.add(d, d.target); continue;
       }
       const p = new THREE.PointLight(L.color, L.power, 12, 1.6); p.position.set(L.x, L.y, L.z); G.add(p);
@@ -98,7 +98,7 @@ export class World {
       } else if (L.type === 'oplamp') {
         const lamp = mesh(new THREE.CylinderGeometry(0.2, 0.6, 0.3, 16), MAT.metal(), L.x, L.y, L.z); G.add(lamp);
         const disc = mesh(new THREE.CircleGeometry(0.55, 16), bulbMat, L.x, L.y - 0.16, L.z); disc.rotation.x = Math.PI / 2; G.add(disc);
-        const sp = new THREE.SpotLight(L.color, 40, 10, 0.6, 0.4, 1.5); sp.position.set(L.x, L.y - 0.2, L.z); sp.target.position.set(L.x, 0, L.z); sp.castShadow = true; sp.shadow.mapSize.set(1024, 1024); sp.shadow.normalBias = 0.03; G.add(sp, sp.target);
+        const sp = new THREE.SpotLight(L.color, 40, 10, 0.6, 0.4, 1.5); sp.position.set(L.x, L.y - 0.2, L.z); sp.target.position.set(L.x, 0, L.z); sp.castShadow = true; sp.shadow.mapSize.set(1024, 1024); sp.shadow.normalBias = 0.008; G.add(sp, sp.target);
         this.flickers.push({ light: sp, base: 40, f: L.flicker, phase: 1 });
       } else {
         G.add(mesh(new THREE.SphereGeometry(0.07, 8, 8), bulbMat, L.x, L.y, L.z));

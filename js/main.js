@@ -8,6 +8,7 @@ import { initInput, input, endFrame, onPress } from './input.js';
 import { choose, say, dialogue, toast, fade, prompt, showDocument, sleep, menuOpen, pushBlocker, drawPortrait } from './ui.js';
 import { unlockAudio, sfx, startAmbient, stopAmbient, setVolumes, settings as audioSettings } from './audio.js';
 import { listSlots, saveSlot, loadSlot, exportSave, importSave, fmtTime } from './save.js';
+import { preloadCharacters } from './characters.js';
 
 const $ = id => document.getElementById(id);
 
@@ -92,6 +93,7 @@ class Game {
   async title() {
     this.mode = 'title'; $('title').classList.remove('hidden'); $('hud').classList.add('hidden');
     this.world.player.visible = false;
+    fade(false, 900);
     const slots = listSlots();
     const hasSave = slots.some(Boolean);
     const i = await choose($('title-menu'), [
@@ -456,5 +458,8 @@ Game.prototype.story = {
 };
 
 try { const a = JSON.parse(localStorage.getItem('shiroi_kage_audio')); if (a) setVolumes(a.music, a.sfx); } catch (e) { }
-window.game = new Game();
+const loadEl = document.getElementById('loading');
+preloadCharacters((d, t) => { loadEl.querySelector('b').style.width = (d / t * 100) + '%'; loadEl.querySelector('span').textContent = `Figuren werden modelliert … ${d}/${t}`; })
+  .catch(e => console.error(e))
+  .then(() => { loadEl.classList.add('done'); setTimeout(() => loadEl.remove(), 600); window.game = new Game(); });
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => { });

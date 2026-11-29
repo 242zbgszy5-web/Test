@@ -1,6 +1,7 @@
 // Cel-Shading, Outlines, prozedurale Texturen und Figurenmodelle im Anime-Stil
 import * as THREE from 'three';
-import { buildHeroModel, buildEnemyModel } from './models.js';
+import { buildEnemyModel, bossExtras } from './models.js';
+import { buildCharacter } from './characters.js';
 
 let gradientMap = null;
 export function getGradient() {
@@ -130,8 +131,20 @@ export function drawAnimeFace(g, cx, cy, s, eyeColor, opts = {}) {
 
 
 // ---------- Figuren ----------
-export function buildHero(id, def) { return buildHeroModel(id, def); }
-export function buildEnemy(model) { return buildEnemyModel(model); }
+export function buildHero(id, def) { return buildCharacter(id, def); }
+export function buildEnemy(model) {
+  if (model === 'ghul' || model === 'schwester') {
+    const g = buildCharacter(model); g.userData.kind = 'enemy'; g.userData.model = model; g.userData.head = g.userData.rig.head; return g;
+  }
+  if (model === 'boss') {
+    const root = new THREE.Group(); const c = buildCharacter('boss'); c.scale.setScalar(1.2); c.position.y = 0.45; root.add(c);
+    const rig = c.userData.rig; rig.legs.forEach(l => l.rotation.x = 0); rig.arms.forEach(a => a.rotation.x = -0.6);
+    const { extra, tendrils } = bossExtras(root);
+    root.userData.rig = { ...rig, arms: rig.arms.concat(extra), legs: tendrils, knees: null }; root.userData.kind = 'enemy'; root.userData.model = 'boss';
+    return root;
+  }
+  return buildEnemyModel(model);
+}
 
 // Lauf-/Idle-Animation
 export function animateRig(obj, t, moving, speed = 1) {
@@ -145,7 +158,7 @@ export function animateRig(obj, t, moving, speed = 1) {
     }
     rig.arms[0].rotation.x = -sw * 0.7; rig.arms[1].rotation.x = sw * 0.7 + (obj.userData.armPose || 0);
     if (rig.elbows) { rig.elbows[0].rotation.x = -0.25 - (moving ? Math.max(0, -sw) * 0.5 : 0); rig.elbows[1].rotation.x = -0.3 - (obj.userData.armPose ? 0.2 : 0); }
-    rig.hips.position.y = 0.9 + (moving ? Math.abs(Math.cos(ph)) * 0.025 - 0.02 : Math.sin(t * 2) * 0.004);
+    rig.hips.position.y = (rig.hipsY ?? 0.9) + (moving ? Math.abs(Math.cos(ph)) * 0.025 - 0.02 : Math.sin(t * 2) * 0.004);
     rig.hips.rotation.y = moving ? Math.sin(ph) * 0.08 : 0;
     rig.torso.rotation.y = moving ? -Math.sin(ph) * 0.12 : 0;
     rig.torso.rotation.x = moving ? 0.08 : Math.sin(t * 1.8) * 0.01;

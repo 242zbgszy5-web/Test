@@ -8,7 +8,8 @@ Drei Freunde suchen in einem verlassenen Bergsanatorium nach Yuki, die dort ihre
 ## Features
 
 - **Erkundung im Survival-Horror-Stil**: 3D-Räume mit festen, filmischen Kamerawinkeln, Taschenlampe mit Echtzeitschatten, flackerndes Licht, Nebel, Filmkorn
-- **Detaillierte 3D-Figuren** mit realistischen Proportionen (~7,5 Kopflängen): glatte Körper aus Profilkurven, Knie- und Ellbogengelenke, Hände mit Fingern, Haare aus einzelnen Strähnen, weiche Materialien (Haut-Schimmer, Stoff, glänzendes Haar) und Anime-Gesichter
+- **Nahtlose 3D-Figuren mit Skelett**: Jede Figur ist ein einziger, durchgehender Körper (weich verschmolzene Formen wie beim digitalen Modellieren), Kleidung und Frisuren sind modelliert, ein Skelett verformt die Haut bei Bewegungen (Skinning). Anime-Gesichter, realistische Proportionen.
+- Die Figuren werden beim ersten Start im Hintergrund (Web Worker) berechnet und danach im Browser zwischengespeichert
 - **Rundenbasierte Kämpfe** mit Zugreihenfolge nach Tempo: schnelle Aktionen bringen dich früher wieder dran, die nächsten 8 Züge sind immer sichtbar
 - **Furcht-System**: Schrecken, Schreie und gefallene Freunde erhöhen die Furcht – bei 100 droht Panik (Züge fallen aus). Seelenlaternen, Yukis *Reinigung* und Beruhigungsmittel helfen.
 - **Knappe Ressourcen**: Kaitos Pistole ist stark, Munition aber selten
@@ -49,7 +50,11 @@ js/main.js            Spielablauf, Story-Szenen, Menüs, Titel
 js/world.js           3D-Räume, feste Kameras, Kollision, Gegner-KI
 js/rooms.js           Raumdaten (Requisiten, Türen, Items, Gegner, Kameras)
 js/battle.js          Kampfsystem, Zugreihenfolge, Effekte
-js/models.js          Figuren- und Gegnermodelle (Körper, Haare, Kleidung, Gesichter)
+js/char-design.js     Figuren-Design: Skelett, Körper, Kleidung, Frisuren
+js/sdf.js             Modellier-Werkzeug: Formen verschmelzen, Oberfläche erzeugen, Skinning-Gewichte
+js/characters.js      Figuren zusammensetzen (Skelett, Material, Gesicht), Vorberechnung + Cache
+js/model-worker.js    Web Worker für die Vorberechnung
+js/models.js          Puppe, Hund und Anbauten des Endgegners
 js/toon.js            Texturen, Animation der Figuren
 js/data.js            Figuren, Techniken, Gegner, Gegenstände, Dokumente
 js/ui.js              Dialoge, Menüs (Touch + Tastatur), Porträts
