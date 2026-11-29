@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shiroi Kage">
+<meta name="theme-color" content="#050407">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Shiroi Kage – Weißer Schatten</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="fx-vignette"></div>
+<canvas id="fx-grain"></canvas>
+
+<div id="hud" class="hidden"></div>
+<div id="prompt"></div>
+<div id="toast"></div>
+
+<div id="dialogue" class="hidden">
+  <canvas id="dlg-portrait" class="hidden"></canvas>
+  <div class="box"><div id="dlg-name"></div><div id="dlg-text"></div><div id="dlg-next">▼</div></div>
+</div>
+
+<div id="pause-info" class="hidden"></div>
+<div id="menu-layer"></div>
+
+<div id="battle-ui" class="hidden">
+  <div id="turn-order"></div>
+  <div id="battle-msg"></div>
+  <div id="battle-bottom"><div id="cmd"></div><div id="party-status"></div></div>
+</div>
+<div id="result"></div>
+
+<div id="touch">
+  <div id="joy"><div id="joy-knob"></div></div>
+  <div id="btns"><button id="btn-menu">☰</button><button id="btn-b">B</button><button id="btn-a">A</button></div>
+</div>
+
+<div id="title" class="">
+  <div class="logo"><div class="jp">白い影</div><h1>SHIROI KAGE</h1><div class="sub">Weißer Schatten</div></div>
+  <div id="title-menu"></div>
+  <div class="foot">Kopfhörer empfohlen · Original-Prototyp</div>
+</div>
+<div id="gameover" class="hidden"><h1>Verloren in der Dunkelheit</h1><div id="gameover-menu"></div></div>
+<div id="credits" class="hidden"></div>
+<div id="fade"></div>
+<noscript>Dieses Spiel benötigt JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
